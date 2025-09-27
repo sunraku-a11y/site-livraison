@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LivraExpress — Livraison rapide</title>
+  <meta name="description" content="Service de livraison express - commande, suivi et tarifs." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand" aria-label="Accueil - LivraExpress">
+        <div class="logo" aria-hidden="true">LE</div>
+        <div>
+          <div style="font-weight:700">LivraExpress</div>
+          <div style="font-size:13px;color:var(--muted)">Livraison rapide & sécurisée</div>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#commander">Commander</a>
+        <a href="#suivi">Suivi</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#commander">Commander maintenant</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Livraison express — Où vous voulez, quand vous voulez</h1>
+          <p>Colis, documents ou courses urgentes — suivez votre commande en temps réel et recevez-la en toute sécurité.</p>
+
+          <div class="features" id="services">
+            <div class="feature">
+              <div class="icon">⚡</div>
+              <div>
+                <h4>Livraison urgente</h4>
+                <p>Livraison en quelques heures selon la ville.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">📦</div>
+              <div>
+                <h4>Parc assuré</h4>
+                <p>Suivi colis & assurance incluse.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">💳</div>
+              <div>
+                <h4>Paiement flexible</h4>
+                <p>En ligne, mobile money ou à la livraison.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="muted" style="margin-top:12px">Déjà <span class="success-bubble">+10 000</span> livraisons réussies</div>
+        </div>
+
+        <!-- Formulaire -->
+        <aside class="order-card" id="commander" aria-labelledby="order-title">
+          <h3 id="order-title">Passez votre commande</h3>
+          <form id="orderForm" onsubmit="return handleOrder(event)" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Nom complet</label>
+                <input id="name" name="name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone</label>
+                <input id="phone" name="phone" type="tel" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="pickup">Adresse de retrait</label>
+                <input id="pickup" name="pickup" type="text" required />
+              </div>
+              <div class="field">
+                <label for="delivery">Adresse de livraison</label>
+                <input id="delivery" name="delivery" type="text" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="size">Taille du colis</label>
+                <select id="size" name="size" required>
+                  <option value="">-- Choisir --</option>
+                  <option value="small">Petit</option>
+                  <option value="medium">Moyen</option>
+                  <option value="large">Grand</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="date">Date & Heure</label>
+                <input id="date" name="date" type="datetime-local" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" style="flex:1">
+                <label for="note">Note</label>
+                <textarea id="note" name="note"></textarea>
+              </div>
+              <div style="width:140px; display:flex; align-items:flex-end">
+                <button class="btn btn-primary" type="submit" style="width:100%">Commander</button>
+              </div>
+            </div>
+            <div id="orderMsg" class="muted"></div>
+          </form>
+        </aside>
+      </section>
+
+      <!-- Suivi -->
+      <section>
+        <div class="tracking" id="suivi">
+          <input id="track" type="text" placeholder="Numéro de suivi">
+          <button class="btn btn-outline" onclick="trackPackage()">Suivre</button>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card" id="contact">
+        <h4>Contact & support</h4>
+        <p class="muted">E-mail: support@livraexpress.example • Téléphone: +237 6X XX XX XX</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> LivraExpress</div>
+      <div class="muted">Made with ❤️</div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
